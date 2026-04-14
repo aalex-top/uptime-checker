@@ -1,6 +1,7 @@
-import express, { Request, Response } from 'express'
+import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
+import router from 'api/sites.js'
 
 dotenv.config()
 
@@ -10,12 +11,7 @@ const PORT = process.env.PORT || 3000
 app.use(cors())
 app.use(express.json())
 
-app.get('/health', (req: Request, res: Response) => {
-	res.json({
-		status: 'ok',
-		timestamp: new Date().toISOString()
-	})
-})
+app.use('/api/sites', router)
 
 app.listen(PORT, () => {
 	console.log(`🚀 Server is running at http://localhost:${PORT}`)
