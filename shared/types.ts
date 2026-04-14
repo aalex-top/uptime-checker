@@ -3,16 +3,12 @@ export type BaseSite = {
 	url: string
 }
 
-enum SITE_STATUS {
-	'UP' = 'UP',
-	'PENDING' = 'PENDING',
-	'DOWN' = 'DOWN'
-}
+type SiteStatus = 'up' | 'pending' | 'down'
 
-type SiteMeta = {
-	lastChecked?: number
-	responseTime?: number
-	status: SITE_STATUS
+export type SiteMeta = {
+	lastChecked: number | null
+	responseTime: number | null
+	status: SiteStatus
 }
 
 export type Site = BaseSite & { meta: SiteMeta }
