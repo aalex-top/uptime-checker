@@ -1,5 +1,6 @@
-import { Site, SiteMeta } from '@shared/types.js'
+import { Site, SiteMeta, SiteStatus } from '@shared/types.js'
 import { v4 } from 'uuid'
+import { emitter } from './common.js'
 
 class StorageService {
 	private map = new Map<string, Site>()
@@ -35,6 +36,8 @@ class StorageService {
 
 		this.map.set(id, site)
 
+		emitter.emit('site-add', site)
+
 		return site
 	}
 
@@ -46,6 +49,8 @@ class StorageService {
 			this.usedUrls.delete(url)
 
 			this.map.delete(id)
+
+			emitter.emit('site-remove', site)
 		} catch (error) {
 			throw error
 		}
@@ -60,6 +65,16 @@ class StorageService {
 
 			this.map.set(id, newSite)
 			return newSite
+		} catch (error) {
+			throw error
+		}
+	}
+
+	updateSiteStatus(id: string, status: SiteStatus) {
+		try {
+			const site = this.checkSite(id)
+
+			this.updateSiteMeta(site.id, { ...site.meta, status })
 		} catch (error) {
 			throw error
 		}

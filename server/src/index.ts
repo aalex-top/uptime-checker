@@ -2,6 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import router from 'api/sites.js'
+import Monitoring from 'services/monitor.service.js'
 
 dotenv.config()
 
@@ -12,6 +13,8 @@ app.use(cors())
 app.use(express.json())
 
 app.use('/api/sites', router)
+
+Monitoring.start()
 
 app.listen(PORT, () => {
 	console.log(`🚀 Server is running at http://localhost:${PORT}`)
