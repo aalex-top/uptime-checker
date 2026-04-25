@@ -3,7 +3,7 @@ export type BaseSite = {
 	url: string
 }
 
-type SiteStatus = 'up' | 'pending' | 'down'
+export type SiteStatus = 'up' | 'pending' | 'down'
 
 export type SiteMeta = {
 	lastChecked: number | null
