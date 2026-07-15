@@ -2,7 +2,7 @@ import express from 'express'
 import cors from 'cors'
 import dotenv from 'dotenv'
 import router from 'api/sites.js'
-import Monitoring from 'services/monitor.service.js'
+import Monitoring from 'services/monitoring.service.js'
 
 dotenv.config()
 
