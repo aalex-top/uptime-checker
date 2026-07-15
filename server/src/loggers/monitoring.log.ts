@@ -1,14 +1,9 @@
-import { Site } from '@shared/types.js'
 import { timeSchema } from 'schemas/date.js'
+import { emitter } from 'services/common.js'
 import { LogService } from 'services/log.service.js'
-import { LOG_TYPE } from 'types/index.js'
+import { LOG_TYPE, MsgBuilderConfig } from 'types/index.js'
 
-type BuilderConfig = {
-	site?: Site
-	logType?: LOG_TYPE
-}
-
-const builder = (msg: string, config?: BuilderConfig) => {
+const builder = (msg: string, config?: MsgBuilderConfig) => {
 	const time = timeSchema.parse(new Date())
 	const type = config?.logType || LOG_TYPE.INFO
 	const prefix = `[${time}][${type}][MONITORING]`

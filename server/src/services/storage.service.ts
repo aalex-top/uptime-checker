@@ -2,9 +2,15 @@ import { Site, SiteMeta, SiteStatus } from '@shared/types.js'
 import { v4 } from 'uuid'
 import { emitter } from './common.js'
 
+// TODO Replace errors with HTTP-requests to database
 class StorageService {
 	private map = new Map<string, Site>()
 	private usedUrls = new Set<string>()
+
+	constructor() {
+		emitter.on('storage/update-site-status', this.updateSiteStatus)
+		emitter.on('storage/update-site-meta', this.updateSiteMeta)
+	}
 
 	private defaultMeta = (): SiteMeta => ({
 		status: 'pending',
@@ -36,7 +42,8 @@ class StorageService {
 
 		this.map.set(id, site)
 
-		emitter.emit('site-add', site)
+		emitter.emit('storage/add-site', site)
+		emitter.emit('log/storage', 'SITE IS REGISTERED!', site)
 
 		return site
 	}
@@ -50,13 +57,14 @@ class StorageService {
 
 			this.map.delete(id)
 
-			emitter.emit('site-remove', site)
+			emitter.emit('storage/remove-site', site)
+			emitter.emit('log/storage', 'SITE IS REMOVED', site)
 		} catch (error) {
 			throw error
 		}
 	}
 
-	updateSiteMeta(id: string, newMeta: Partial<SiteMeta>) {
+	updateSiteMeta = (id: string, newMeta: Partial<SiteMeta>) => {
 		try {
 			const site = this.checkSite(id)
 
@@ -64,17 +72,24 @@ class StorageService {
 			const newSite = { ...site, meta }
 
 			this.map.set(id, newSite)
+			emitter.emit(
+				'log/storage',
+				`SITE META IS UPDATED! META: "${newMeta.toString()}"`,
+				site
+			)
+
 			return newSite
 		} catch (error) {
 			throw error
 		}
 	}
 
-	updateSiteStatus(id: string, status: SiteStatus) {
+	updateSiteStatus = (id: string, status: SiteStatus) => {
 		try {
 			const site = this.checkSite(id)
 
 			this.updateSiteMeta(site.id, { ...site.meta, status })
+			emitter.emit('log/storage', `STATUS UPDATE: "${status}"`, site)
 		} catch (error) {
 			throw error
 		}

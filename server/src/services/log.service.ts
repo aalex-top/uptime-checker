@@ -4,13 +4,14 @@ import { dateSchema } from 'schemas/date.js'
 
 const DEFAULT_LOG_PATH = 'log'
 
+// TODO Add logs queue
 export class LogService<T extends (...args: any[]) => string> {
 	constructor(
 		private msgBuilder: T,
 		private logPath: string = path.resolve(DEFAULT_LOG_PATH)
 	) {}
 
-	public async log(...args: Parameters<T>) {
+	public log = async (...args: Parameters<T>) => {
 		if (!this.msgBuilder) return
 
 		const msg = this.msgBuilder(...args)
